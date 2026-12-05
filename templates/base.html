@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block titulo %}Salud financiera{% endblock %}</title>
+<title>{% block titulo %}Finanzas Pineda{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
 </head>
 <body>
 <header class="barra">
   <div class="ancho barra-interior">
-    <a class="marca" href="/"><span class="punto"></span>Salud financiera</a>
+    <a class="marca" href="/"><span class="punto"></span>Finanzas Pineda</a>
     <nav>
       <a href="/" class="{{ 'activo' if request.path == '/' }}">Resumen</a>
       <a href="/movimientos" class="{{ 'activo' if request.path.startswith('/movimientos') }}">Movimientos</a>
