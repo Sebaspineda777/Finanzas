@@ -111,3 +111,64 @@ input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px 
   .importar .formulario { grid-template-columns: 1fr; }
   nav a { padding: 8px 10px; }
 }
+
+/* Mejoras visuales llamativas y limpias */
+body {
+  background: linear-gradient(180deg, #e9f5f3 0%, #f6f7f9 320px);
+}
+.punto {
+  background: linear-gradient(135deg, #0f766e, #0284c7);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, .14);
+}
+nav a.activo,
+.boton {
+  background: linear-gradient(135deg, #0f766e, #0284c7);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, .22);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.boton:hover {
+  background: linear-gradient(135deg, #0d6861, #0369a1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 118, 110, .28);
+}
+.boton.suave {
+  background: var(--acento-suave);
+  box-shadow: none;
+}
+.boton.suave:hover {
+  background: #d5ece8;
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+.tarjeta,
+.cifra {
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .05);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.indicador:hover,
+.cifra:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+}
+.cifras + .cifras {
+  margin-top: 12px;
+}
+.cifra {
+  border-top: 3px solid var(--acento);
+}
+.indicador.verde { border-top: 4px solid var(--verde); }
+.indicador.rojo { border-top: 4px solid var(--rojo); }
+.indicador.amarillo { border-top: 4px solid var(--ambar); }
+.barra-progreso i {
+  transition: width .35s ease;
+}
+.lista li {
+  transition: background-color .15s ease;
+}
+.lista li:hover {
+  background: #f8fafc;
+}
+.lista li.pendiente:hover {
+  background: #fae8c8;
+}
+
