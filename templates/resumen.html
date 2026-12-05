@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block titulo %}Resumen · Salud financiera{% endblock %}
+
+{% block contenido %}
+{% if es_vercel %}
+  <p class="aviso alerta">Versión de demostración: los datos se borran solos.</p>
+{% endif %}
+<div class="encabezado">
+  <div>
+    <p class="sobre">Resumen del mes</p>
+    <h1>¿Cómo está tu plata?</h1>
+  </div>
+  <form method="get" class="selector">
+    <label for="mes">Mes</label>
+    <select id="mes" name="mes" onchange="this.form.submit()">
+      {% for m in meses %}
+        <option value="{{ m }}" {% if m == mes %}selected{% endif %}>{{ m }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+{% if not resumen.tiene_movimientos %}
+  <section class="vacio">
+    <h2>Todavía no hay movimientos</h2>
+    <p>Registra el primero o importa un extracto.</p>
+    <a class="boton" href="/movimientos">Ir a movimientos</a>
+  </section>
+{% else %}
+  {% if resumen.sin_asignar_valor > 0 %}
+    <p class="aviso alerta">Tienes {{ resumen.sin_asignar }} en gastos por clasificar.</p>
+  {% endif %}
+
+  <section class="cifras">
+    <div class="cifra"><span>Ingresos</span><strong>{{ resumen.ingresos }}</strong></div>
+    <div class="cifra"><span>Gastos</span><strong>{{ resumen.gastos }}</strong></div>
+    <div class="cifra"><span>Disponible</span><strong>{{ resumen.disponible }}</strong></div>
+  </section>
+
+  <section class="cifras">
+    <div class="cifra"><span>Imprevistos</span><strong>{{ resumen.imprevistos }}</strong></div>
+    <div class="cifra"><span>Sin asignar</span><strong>{{ resumen.sin_asignar }}</strong></div>
+  </section>
+
+  <h2 class="seccion">Regla 50/30/20</h2>
+  {% if resumen.sin_ingresos %}
+    <p class="aviso alerta">No hay ingresos registrados en {{ mes }}. Registra al menos un ingreso para calcular la regla 50/30/20.</p>
+  {% else %}
+    <div class="rejilla">
+      {% for ind in resumen.indicadores %}
+      <article class="tarjeta indicador {{ ind.color }}">
+        <div class="fila">
+          <h3>{{ ind.nombre }}</h3>
+          <span class="pastilla">{{ ind.pastilla }}</span>
+        </div>
+        <p class="numero">{{ ind.porcentaje }}<small> %</small></p>
+        <div class="barra-progreso"><i style="width: {{ ind.barra }}%"></i><b style="left: {{ ind.meta_pct }}%"></b></div>
+        <p class="detalle"><span>{{ ind.monto }}</span><span>{{ ind.meta_texto }}</span></p>
+      </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <h2 class="seccion">Colchón de emergencia</h2>
+  {% if resumen.colchon.sin_esenciales %}
+    <p class="aviso">Registra gastos esenciales en {{ mes }} para calcular cuántos meses cubre tu colchón.</p>
+  {% else %}
+    <article class="tarjeta indicador ancho-total {{ resumen.colchon.color }}">
+      <div class="fila">
+        <h3>Si te quedas sin ingresos, te alcanza para</h3>
+        <span class="pastilla">{{ resumen.colchon.pastilla }}</span>
+      </div>
+      <p class="numero">{{ resumen.colchon.meses_texto }}<small> meses</small></p>
+      <div class="barra-progreso"><i style="width: {{ resumen.colchon.barra }}%"></i><b style="left: 50%"></b></div>
+      <p class="detalle"><span>Guardado: {{ resumen.colchon.guardado }}</span><span>Mínimo (3 meses): {{ resumen.colchon.minimo_3m }} · Ideal (6 meses): {{ resumen.colchon.ideal_6m }}</span></p>
+    </article>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+# Bitácora
+- Rol experto: se creó NEGOCIO.md con vocabulario, reglas 50/30/20, cálculos en COP y alcance mínimo del caso de salud financiera personal.
+- Rol analista: se creó SPEC.md con 3 historias de usuario, criterios de aceptación verificables, modelo de datos y 5 preguntas abiertas.
+- Rol analista: se actualizó SPEC.md cerrando las 5 preguntas abiertas con las definiciones por defecto.
+- Rol arquitecto: se creó PLAN.md con estructura MVC, tabla movimientos y 9 tareas agrupadas en 3 historias.
+- Historia 1 (datos, backend, frontend): se crearon models/datos.py, models/reglas.py, controllers/movimientos_ctrl.py, app.py, requirements.txt y templates/movimientos.html.
+- Rol tester: se auditó la Historia 1 contra SPEC.md y AGENTS.md y se guardó el reporte en QA.md (3/3 criterios cumplen, 0 defectos).
+- Historia 2 (datos, backend, frontend): se agregaron consultas por mes y colchón en models/datos.py, cálculo 50/30/20 en models/reglas.py, controllers/resumen_ctrl.py, registro en app.py y templates/resumen.html.
+- Rol tester: se auditó la Historia 2 contra SPEC.md y AGENTS.md y se agregó el reporte en QA.md (3/3 criterios cumplen, 0 defectos).
+- Historia 3 (datos, backend, frontend): se agregaron existe_movimiento y actualizar_categoria en models/datos.py, parseo/validación CSV en models/reglas.py, rutas de importación y clasificación en controllers/movimientos_ctrl.py y formulario/selector en templates/movimientos.html.
+- Rol tester: se auditó la Historia 3 contra SPEC.md y AGENTS.md y se agregó el reporte en QA.md (3/3 criterios cumplen, 0 defectos).

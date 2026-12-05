@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %}Movimientos · Salud financiera{% endblock %}
+
+{% block contenido %}
+<section class="tarjeta">
+  <h2>Nuevo movimiento</h2>
+  <form method="post" class="formulario" novalidate>
+    <label>Fecha <input type="date" name="fecha" value="{{ fecha_hoy }}" required></label>
+    <label class="crece">Descripción <input type="text" name="descripcion" placeholder="Mercado de la semana" required></label>
+    <label>Valor <input type="number" name="valor" min="1" step="1" placeholder="85000" required></label>
+    <label>Categoría
+      <select name="categoria" required>
+        <option value="">Elegir</option>
+        {% for codigo, nombre in categorias %}
+          <option value="{{ codigo }}">{{ nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="boton">Guardar</button>
+  </form>
+  <details class="importar">
+    <summary>Importar el extracto del banco (CSV)</summary>
+    <form method="post" action="/importar" enctype="multipart/form-data" class="formulario" novalidate>
+      <label class="crece">Archivo <input type="file" name="extracto" accept=".csv" required></label>
+      <button type="submit" class="boton suave">Importar</button>
+    </form>
+    <p class="ayuda">Los gastos importados quedan «por clasificar» hasta que les elijas una categoría.</p>
+  </details>
+</section>
+
+{% if movimientos %}
+<section class="tarjeta sin-relleno">
+  <ul class="lista">
+    {% for mov in movimientos %}
+    <li class="{{ 'pendiente' if mov.categoria == 'por_clasificar' }}">
+      <div class="quien">
+        <strong>{{ mov.descripcion }}</strong>
+        <span>{{ mov.fecha }}</span>
+      </div>
+      <form method="post" action="/movimientos/{{ mov.id }}/categoria" class="categoria">
+        <select name="categoria" onchange="this.form.submit()">
+          {% if mov.categoria == "por_clasificar" %}
+            <option value="por_clasificar" selected>Por clasificar</option>
+          {% endif %}
+          {% for codigo, nombre in categorias %}
+            <option value="{{ codigo }}" {% if mov.categoria == codigo %}selected{% endif %}>{{ nombre }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      {% if mov.tipo == "ingreso" %}
+        <span class="valor entra">+ {{ mov.valor_formateado }}</span>
+      {% else %}
+        <span class="valor">− {{ mov.valor_formateado }}</span>
+      {% endif %}
+      <form method="post" action="/movimientos/{{ mov.id }}/borrar">
+        <button type="submit" class="quitar" title="Borrar">×</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<section class="vacio">
+  <h2>Todavía no hay movimientos</h2>
+  <p>Registra tu primer ingreso o gasto en el formulario de arriba, o importa un extracto CSV.</p>
+</section>
+{% endif %}
+{% endblock %}
